@@ -2,6 +2,8 @@
 
 把「一句话想法 → 可验收交付物」做成一条可点开的 3D 产线：8 个工位、30 台产线机器、6 台公共设施、12 步订单旅程。
 
+在线看 3D 工厂：https://siyuanjun.github.io/software-factory/
+
 作者 GitHub：https://github.com/siYuanJun
 
 ## 这是什么
