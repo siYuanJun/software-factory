@@ -288,6 +288,14 @@ def build_view(base_spec, plate, mode, out_path, stage_deck_root):
             .replace("透明包装罩", "隔离观察罩").replace("送料辊组", "交付队列辊")
             .replace("送料辊", "交付队列辊").replace("裹膜", "封存")
             .replace("称重", "核对").replace("贴标", "标识"))
+    # 首页右上角加作者 GitHub 入口（纯链接，不发外部请求）
+    gh_link = ('<a href="https://github.com/siYuanJun" target="_blank" rel="noopener" '
+               'style="font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);'
+               'border-radius:999px;padding:9px 16px;text-decoration:none;backdrop-filter:blur(10px)">'
+               'GitHub · siYuanJun</a>\n    ')
+    if "github.com/siYuanJun" not in html:
+        html = html.replace('<button id="btnReset">复位</button>',
+                            '<button id="btnReset">复位</button>\n    ' + gh_link, 1)
     with open(out_path, "w", encoding="utf-8") as f:
         f.write(html)
 
