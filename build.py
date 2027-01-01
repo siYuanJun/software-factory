@@ -293,6 +293,12 @@ def build_view(base_spec, plate, mode, out_path, stage_deck_root):
                'style="font-size:13px;color:var(--text);background:var(--panel);border:1px solid var(--line);'
                'border-radius:999px;padding:9px 16px;text-decoration:none;backdrop-filter:blur(10px)">'
                'GitHub · siYuanJun</a>\n    ')
+    # 站点图标：favicon + 站内标识（构建后注入，防重建覆盖）
+    if 'rel="icon"' not in html:
+        html = html.replace("</title>", '</title>\n<link rel="icon" type="image/svg+xml" href="favicon.svg">', 1)
+    if "assets/logo.svg" not in html:
+        html = html.replace('<div class="eyebrow" id="eyebrow">',
+            '<div class="eyebrow" id="eyebrow"><img src="assets/logo.svg" width="26" height="26" alt="软件研发工厂" style="vertical-align:middle;border-radius:6px"> ', 1)
     if "github.com/siYuanJun" not in html:
         html = html.replace('<button id="btnReset">复位</button>',
                             '<button id="btnReset">复位</button>\n    ' + gh_link, 1)
